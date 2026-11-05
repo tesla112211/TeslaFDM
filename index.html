@@ -1600,6 +1600,10 @@ select.af-in.sm{padding-inline-end:34px;background-position:left 10px center}
 .al-card.open .al-i{background:var(--duo);color:#fff}
 .al-th{width:42px;height:42px;border-radius:11px;object-fit:cover;flex:none;background:var(--soft);border:1px solid var(--bd)}
 .al-th.round{border-radius:50%}
+.al-th.wide{width:64px;height:36px;border-radius:8px}
+.ad-add.ghost{border-style:solid;border-color:var(--bd)}
+.ad-add.ghost:hover{border-color:var(--cer-l);color:var(--acc);background:rgba(34,184,238,.06)}
+.al-chip[hidden]{display:none}
 .al-th[hidden]{display:none}
 .al-tw{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
 .al-t{font-weight:600;font-size:14.5px;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1770,6 +1774,150 @@ select.af-in.sm{padding-inline-end:34px;background-position:left 10px center}
 @media (prefers-reduced-motion:reduce){
   #adminRoot *,.cms-bar,.cms-dot{animation:none!important;transition:none!important}
 }
+
+/* =====================================================================
+   الكورسات: كارت الكورس المتاح + الفصل (محاضرات وفيديوهات وامتحانات)
+   ===================================================================== */
+.soonbar[hidden]{display:none}
+.gtag.live{background:rgba(34,184,238,.14);border-color:rgba(34,184,238,.45);color:var(--acc)}
+.gtag.live::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(34,184,238,.22);animation:cmsPulse 1.6s ease-in-out infinite}
+.cmeta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;color:var(--mut);font-size:.84rem;font-weight:500;transition:color .35s}
+.cmeta span{display:inline-flex;align-items:center;gap:6px}
+.cmeta svg{width:16px;height:16px;fill:none;stroke:var(--acc);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cprog{height:5px;margin-top:14px;border-radius:9px;background:var(--soft);overflow:hidden}
+.cprog i{display:block;height:100%;border-radius:inherit;background:var(--duo);box-shadow:0 0 12px rgba(255,45,149,.6)}
+.door.live .go span{color:inherit}
+:is(.door:not(.closed):not(.soon)):is(:hover,:focus-visible) .cmeta{color:rgba(255,255,255,.78)}
+:is(.door:not(.closed):not(.soon)):is(:hover,:focus-visible) .cmeta svg{stroke:var(--cer-l)}
+:is(.door:not(.closed):not(.soon)):is(:hover,:focus-visible) .cprog{background:rgba(255,255,255,.12)}
+
+dialog.lrn{width:calc(100% - 32px);max-width:1280px;height:min(880px,calc(100vh - 32px));max-height:none;background:var(--bg2)}
+dialog.lrn[open]{display:flex;flex-direction:column}
+.lrn-top{flex:none;gap:18px;padding:14px 18px 14px 22px}
+.lrn-ttl{flex:1;min-width:0}
+.lrn-tag{display:block;color:var(--rose-l);font-size:.76rem;font-weight:600;letter-spacing:.02em;direction:rtl}
+.lrn-ttl h3{color:#fff;font-size:1.22rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrn-pg{display:grid;grid-template-columns:48px auto;align-items:center;column-gap:11px;flex:none}
+.lrn-ring,.lrn-pct{grid-row:1;grid-column:1}
+.lrn-ring{width:48px;height:48px;transform:rotate(-90deg)}
+.lrn-ring circle{fill:none;stroke:rgba(255,255,255,.14);stroke-width:3.2}
+.lrn-ring .val{stroke:var(--rose);stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .7s var(--ease);filter:drop-shadow(0 0 4px rgba(255,45,149,.8))}
+.lrn-pct{text-align:center;color:#fff;font-size:.74rem;font-weight:700;font-variant-numeric:tabular-nums}
+.lrn-pg b{display:block;color:#fff;font-size:.86rem;line-height:1.4}
+.lrn-pg small{display:block;color:rgba(255,255,255,.62);font-size:.76rem}
+.lrn-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px;outline:0}
+.lrn-main{min-width:0;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:18px;overscroll-behavior:contain}
+.lrn-stage{flex:none;border-radius:20px 20px 20px 6px;overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.06)}
+.lrn-vp{position:relative;width:100%;aspect-ratio:16/9;background:#050505}
+.lrn-vp.v{width:calc(min(62vh,600px) * 9 / 16);max-width:100%;height:min(62vh,600px);aspect-ratio:auto;margin:0 auto}
+.lrn-vp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lrn-vp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lrn-now{display:flex;align-items:flex-start;justify-content:space-between;gap:14px 20px;flex-wrap:wrap}
+.lrn-nowt{flex:1 1 320px;min-width:0}
+.lrn-crumb{display:block;color:var(--hot);font-size:.82rem;font-weight:600}
+.lrn-now h4{color:var(--txt);font-size:1.3rem;line-height:1.45;margin-top:2px}
+.lrn-nav{display:flex;gap:8px;flex:none}
+.lrn-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:13px;border:1px solid var(--bd2);background:var(--card);color:var(--txt);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.lrn-b svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lrn-b:hover{border-color:var(--cer-l);transform:translateY(-1px)}
+.lrn-b.pri{border:0;color:#fff;background:linear-gradient(135deg,var(--rose),#d4167e);box-shadow:0 12px 26px -12px rgba(255,45,149,.95)}
+.lrn-b:disabled{opacity:.38;pointer-events:none;box-shadow:none}
+.lrn-extra{display:grid;gap:14px}
+.lrn-extra:empty{display:none}
+.lrn-exc{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:20px 20px 20px 6px;background:var(--card);border:1px solid var(--bd);transition:border-color .3s,box-shadow .3s}
+.lrn-exc.ready{border-color:rgba(255,45,149,.5);background:linear-gradient(120deg,rgba(255,45,149,.1),transparent 55%),var(--card);box-shadow:0 0 0 4px rgba(255,45,149,.08)}
+.lrn-exi{width:46px;height:46px;border-radius:14px 14px 14px 4px;display:grid;place-items:center;flex:none;background:rgba(255,45,149,.12);color:var(--hot)}
+.lrn-exi svg,.lrn-exo svg,.lrn-exb svg,.lrn-fini svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lrn-exc.ready .lrn-exi{background:var(--duo);color:#fff;box-shadow:0 10px 22px -10px rgba(255,45,149,.9)}
+.lrn-exc>div{flex:1;min-width:0}
+.lrn-exc small{display:block;color:var(--hot);font-size:.78rem;font-weight:700}
+.lrn-exc b{display:block;color:var(--txt);font-size:.98rem;line-height:1.5;font-weight:600}
+.lrn-exm{display:block;height:4px;margin-top:9px;border-radius:9px;background:var(--soft);overflow:hidden;max-width:260px}
+.lrn-exm i{display:block;height:100%;background:var(--duo)}
+.lrn-exb{flex:none;gap:8px}
+.lrn-exb svg{width:16px;height:16px}
+.lrn-about{padding:18px 20px;border-radius:20px 20px 20px 6px;background:var(--card);border:1px solid var(--bd)}
+.lrn-about b{display:block;color:var(--txt);font-size:.95rem;margin-bottom:4px}
+.lrn-about p{color:var(--mut);font-size:.95rem;white-space:pre-line}
+.lrn-fin{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 22px;border-radius:22px 22px 22px 8px;background:var(--dark-panel);color:#fff;border:1px solid rgba(255,255,255,.12);box-shadow:0 26px 50px -26px rgba(255,45,149,.6)}
+.lrn-fini{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#f4c752,#c58a0c);color:#fff;box-shadow:0 10px 26px -10px rgba(244,199,82,.9)}
+.lrn-fin>div:not(.lrn-fina){flex:1 1 260px;min-width:0}
+.lrn-fin b{display:block;font-size:1.05rem;line-height:1.5}
+.lrn-fin span{display:block;color:rgba(255,255,255,.72);font-size:.9rem}
+.lrn-fina{display:flex;gap:8px;flex-wrap:wrap}
+.lrn-fin .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.lrn-side{display:flex;flex-direction:column;min-height:0;background:var(--solid);border-inline-start:1px solid var(--bd)}
+.lrn-sh{flex:none;display:flex;flex-direction:column;padding:16px 18px 14px;border-bottom:1px solid var(--bd)}
+.lrn-sh b{color:var(--txt);font-size:1rem}
+.lrn-sh span{color:var(--mut);font-size:.8rem}
+.lrn-list{flex:1;overflow-y:auto;padding:10px;overscroll-behavior:contain}
+.lrn-lec{border-radius:16px;border:1px solid transparent;margin-bottom:6px;transition:background .25s,border-color .25s}
+.lrn-lec.cur{background:var(--soft);border-color:var(--bd)}
+.lrn-lh{width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border:0;border-radius:15px;background:none;color:inherit;font:inherit;text-align:right;cursor:pointer}
+.lrn-lh:hover{background:var(--soft)}
+.lrn-ln{width:36px;height:36px;border-radius:12px 12px 12px 4px;display:grid;place-items:center;flex:none;background:var(--card);border:1px solid var(--bd2);color:var(--txt);font-weight:700;font-size:.92rem;font-variant-numeric:tabular-nums}
+.lrn-ln svg,.lrn-vth i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lrn-lec.cur .lrn-ln{border:0;color:#fff;background:var(--duo);box-shadow:0 8px 18px -8px rgba(255,45,149,.9)}
+.lrn-lec.done .lrn-ln{border:0;color:#fff;background:linear-gradient(145deg,var(--cer-l),var(--cer))}
+.lrn-lt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.45}
+.lrn-lt small{color:var(--hot);font-size:.72rem;font-weight:700}
+.lrn-lt b{color:var(--txt);font-size:.94rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lrn-lt em{font-style:normal;color:var(--mut);font-size:.75rem}
+.lrn-lp{flex:none;padding:2px 8px;border-radius:99px;background:var(--card);border:1px solid var(--bd);color:var(--mut);font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+.lrn-chev{display:grid;place-items:center;color:var(--mut);transition:transform .25s var(--ease)}
+.lrn-chev svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lrn-lec.open .lrn-chev{transform:rotate(180deg)}
+.lrn-vids{display:none;padding:0 6px 8px}
+.lrn-lec.open .lrn-vids{display:block;animation:adUp .25s var(--ease)}
+.lrn-v{width:100%;display:flex;align-items:center;gap:11px;padding:7px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:right;cursor:pointer;transition:background .2s,box-shadow .2s}
+.lrn-v:hover{background:var(--soft)}
+.lrn-v.on{background:rgba(255,45,149,.1);box-shadow:inset 0 0 0 1px rgba(255,45,149,.35)}
+.lrn-vth{position:relative;width:92px;aspect-ratio:16/9;border-radius:9px;overflow:hidden;flex:none;background:#111}
+.lrn-vth img{width:100%;height:100%;object-fit:cover}
+.lrn-vth i{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,8,10,.48);color:#fff;font-style:normal;font-weight:700;font-size:.86rem}
+.lrn-v.seen .lrn-vth i{background:rgba(0,123,167,.62)}
+.lrn-v.on .lrn-vth i{background:rgba(255,45,149,.6)}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+.eq b{width:3px;height:100%;border-radius:2px;background:#fff;animation:lrnEq .9s ease-in-out infinite}
+.eq b:nth-child(2){animation-delay:-.3s}.eq b:nth-child(3){animation-delay:-.6s}
+@keyframes lrnEq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.eq b{transform-origin:bottom}
+.lrn-vt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.45}
+.lrn-vt b{color:var(--txt);font-size:.87rem;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lrn-vt small{color:var(--mut);font-size:.74rem}
+.lrn-v.on .lrn-vt small{color:var(--hot);font-weight:600}
+.lrn-v.seen .lrn-vt small{color:var(--acc)}
+.lrn-ex{display:flex;align-items:center;gap:11px;margin-top:6px;padding:9px;border-radius:12px;border:1.5px dashed rgba(255,45,149,.45);background:rgba(255,45,149,.05);color:inherit;text-decoration:none;transition:background .2s,border-color .2s}
+.lrn-ex:hover{background:rgba(255,45,149,.1);border-style:solid}
+.lrn-ex .lrn-exi{width:40px;height:40px;border-radius:11px}
+.lrn-ex .lrn-exi svg{width:19px;height:19px}
+.lrn-ex.done{border-color:rgba(34,184,238,.5);background:rgba(34,184,238,.06)}
+.lrn-ex.done .lrn-exi{background:rgba(34,184,238,.15);color:var(--acc)}
+.lrn-exo{color:var(--mut);display:grid;place-items:center}
+.lrn-exo svg{width:17px;height:17px}
+@media (max-width:1020px){.lrn-body{grid-template-columns:minmax(0,1fr) 320px}.lrn-vth{width:78px}}
+@media (max-width:860px){
+  dialog.lrn{width:100%;max-width:100%;height:100vh;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}
+  .lrn-top{padding:10px 12px 10px 14px;gap:10px}
+  .lrn-ttl h3{font-size:1rem}
+  .lrn-pg{grid-template-columns:42px;column-gap:0}
+  .lrn-pg>div{display:none}
+  .lrn-ring{width:42px;height:42px}
+  .lrn-body{display:block;overflow-y:auto;overscroll-behavior:contain}
+  .lrn-main{overflow:visible;padding:0 0 16px;gap:14px}
+  .lrn-stage{position:sticky;top:0;z-index:3;border-radius:0;box-shadow:0 14px 30px -18px rgba(0,0,0,.9)}
+  .lrn-vp.v{height:min(56vh,560px);width:calc(min(56vh,560px) * 9 / 16)}
+  .lrn-now,.lrn-extra{padding:0 14px}
+  .lrn-now h4{font-size:1.1rem}
+  .lrn-nav{width:100%}
+  .lrn-b{flex:1}
+  .lrn-exc{flex-wrap:wrap;padding:16px}
+  .lrn-exb{width:100%;justify-content:center}
+  .lrn-side{border:0;background:transparent}
+  .lrn-sh{padding:6px 16px 10px;border:0}
+  .lrn-list{overflow:visible;padding:0 8px 24px}
+}
+@media (prefers-reduced-motion:reduce){.eq b,.gtag.live::before{animation:none}}
 
 </style>
 <!-- الوضع الافتراضي: "dark" (ليلي). غيّرها لـ "light" لو عايز الموقع يفتح نهاري -->
@@ -3244,23 +3392,68 @@ function runSite(){
     $("#msg").textContent = "تم فتح واتساب، ابعت الرسالة وهنرد عليك.";
   });
 
-  /* ---------- كتالوج الكورسات ---------- */
+  /* ---------- كتالوج الكورسات + الفصل (محاضرات وفيديوهات وامتحانات) ---------- */
   (function(){
     const grid = $("#cGrid"), fl = $("#cFilters"); if(!grid) return;
     $("#cReq").href = waLink("أهلاً Tesla Courses، عايز أطلب كورس في موضوع: ");
     $("#cNotify").href = waLink("أنا عايز أعرف أول ما كورسات Tesla Courses تنزل");
     $("#cReq2").href = waLink("أهلاً Tesla Courses، عايز أطلب كورس في موضوع: ");
+    const I = {
+      layers:'<path d="M12 3 2 8l10 5 10-5z"/><path d="M2 13l10 5 10-5"/>',
+      check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+      exam:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+      ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>',
+      chev:'<path d="M6 9l6 6 6-6"/>', next:'<path d="M15 5l-7 7 7 7"/>', prev:'<path d="M9 5l7 7-7 7"/>',
+      trophy:'<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 21h8M9 17h6"/>'
+    };
+    const ic = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (I[k] || ICON[k] || ICON.bolt) + '</svg>';
+    /* التقدم بيتحفظ على جهاز الطالب */
+    const LS = "tfdm-learn";
+    let store = {};
+    try { store = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch(e){}
+    const saveStore = () => { try { localStorage.setItem(LS, JSON.stringify(store)); } catch(e){} };
+    const ck = c => "c" + hashStr(String(c.title || ""));
+    const vk = v => ytId(v.url);
+    const stOf = c => { const k = ck(c); if(!store[k] || typeof store[k] !== "object") store[k] = {}; const s = store[k]; if(!Array.isArray(s.w)) s.w = []; if(!Array.isArray(s.e)) s.e = []; return s; };
+    const lecsOf = c => (Array.isArray(c.lectures) ? c.lectures : []).map(l => Object.assign({}, l, {videos:(Array.isArray(l && l.videos) ? l.videos : []).filter(v => v && ytId(v.url))})).filter(l => l.videos.length || /^https?:\/\//.test(l.exam || ""));
+    const secs = d => { d = String(d || "").trim(); let m = d.match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/); if(m) return (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]); m = d.match(/(\d+)/); return m ? +m[1] * 60 : 0; };
+    const fmtDur = t => { if(!t) return ""; const h = Math.floor(t / 3600), m = Math.round((t % 3600) / 60); return h ? h + " س" + (m ? " و" + m + " د" : "") : count(Math.max(1, m), "دقيقة", "دقيقتين", "دقايق", "دقيقة"); };
+    const nLec = n => count(n, "محاضرة واحدة", "محاضرتين", "محاضرات", "محاضرة");
+    const nVid = n => count(n, "فيديو واحد", "فيديوهين", "فيديوهات", "فيديو");
+    function statsOf(c){
+      const L = lecsOf(c), keys = [];
+      let dur = 0;
+      L.forEach(l => l.videos.forEach(v => { keys.push(vk(v)); dur += secs(v.dur); }));
+      const s = store[ck(c)], done = s && Array.isArray(s.w) ? keys.filter(k => s.w.indexOf(k) >= 0).length : 0;
+      return {L, total:keys.length, done, dur, pct:keys.length ? Math.round(done * 100 / keys.length) : 0};
+    }
+    let pushed = false;
+
+    /* الكتالوج */
     let cur = "الكل";
     function render(){
       grid.innerHTML = "";
-      COURSES.filter(c => cur === "الكل" || c.cat === cur).forEach((c, i) => {
+      COURSES.forEach((c, ci) => {
+        if(cur !== "الكل" && c.cat !== cur) return;
+        const S = statsOf(c), live = S.total > 0;
         const a = document.createElement("article");
-        a.className = "door cc" + (c.url ? "" : " soon");
-        const foot = c.url
+        a.className = "door cc" + (live ? " live link" : c.url ? "" : " soon");
+        const meta = live ? '<div class="cmeta"><span>' + ic("layers") + nLec(S.L.length) + '</span><span>' + ic("play") + nVid(S.total) + '</span>' + (S.dur ? '<span>' + ic("clock") + fmtDur(S.dur) + '</span>' : '') + '</div>' +
+          (S.done ? '<div class="cprog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + S.pct + '" aria-label="تقدمك في الكورس"><i style="width:' + S.pct + '%"></i></div>' : '') : '';
+        const label = !S.done ? "ابدأ الكورس مجانًا" : S.done >= S.total ? "خلّصته 🎉 راجع الكورس" : "كمّل من مكان ما وقفت · " + S.pct + "%";
+        const foot = live
+          ? '<a class="go" href="#c-learn-' + (ci + 1) + '"><span>' + label + '</span><i class="ga">' + svg("arrow") + '</i></a>'
+          : c.url
           ? '<a class="go" href="' + esc(c.url) + '" target="_blank" rel="noopener"><span>ابدأ الكورس مجانًا</span><i class="ga">' + svg("arrow") + '</i></a>'
           : '<span class="go soon" aria-disabled="true"><span>قريبًا ستكون متاحة</span><i class="ga">' + svg("clock") + '</i></span>';
-        a.innerHTML = '<div class="door-top"><div class="ic">' + svg(c.icon) + '</div><div class="tags"><span class="gtag on">مجاني</span><span class="gtag">' + esc(c.cat) + '</span></div></div><h3>' + esc(c.title) + '</h3><p>' + esc(c.desc) + '</p>' + foot;
-        grid.appendChild(a); reveal(a, (i % 3) * 100);
+        a.innerHTML = '<div class="door-top"><div class="ic">' + svg(c.icon) + '</div><div class="tags">' + (live ? '<span class="gtag live">متاح الآن</span>' : '') + '<span class="gtag on">مجاني</span><span class="gtag">' + esc(c.cat) + '</span></div></div><h3>' + esc(c.title) + '</h3><p>' + esc(c.desc) + '</p>' + meta + foot;
+        if(live){
+          a.addEventListener("click", e => {
+            if(e.target.closest("a")){ pushed = true; return; }
+            pushed = true; location.hash = "#c-learn-" + (ci + 1);
+          });
+        }
+        grid.appendChild(a); reveal(a, (grid.children.length - 1) % 3 * 100);
       });
     }
     ["الكل", ...new Set(COURSES.map(c => c.cat))].forEach(t => {
@@ -3271,6 +3464,179 @@ function runSite(){
     });
     render();
     const cc = $("#cCount"); if(cc) cc.textContent = count(COURSES.length, "كورس واحد", "كورسين", "كورسات", "كورس");
+    // شريط «قريبًا» بيختفي أول ما يبقى فيه كورس متاح
+    const sb = $(".soonbar"); if(sb && COURSES.some(c => statsOf(c).total || c.url)) sb.hidden = true;
+
+    /* الفصل: نافذة الكورس */
+    let dlg = null, C = null;
+    const q = s => dlg.querySelector(s);
+    function build(){
+      dlg = document.createElement("dialog");
+      dlg.id = "learn"; dlg.className = "lrn"; dlg.setAttribute("aria-labelledby", "lrnT");
+      dlg.innerHTML =
+        '<div class="dh lrn-top">' +
+          '<div class="lrn-ttl"><span class="lrn-tag"></span><h3 id="lrnT"></h3></div>' +
+          '<div class="lrn-pg" aria-live="polite"><svg class="lrn-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/><circle class="val" cx="18" cy="18" r="15.5"/></svg><span class="lrn-pct"></span><div><b></b><small></small></div></div>' +
+          '<button class="x" type="button" aria-label="إغلاق الكورس">&times;</button>' +
+        '</div>' +
+        '<div class="lrn-body" tabindex="-1" autofocus>' +
+          '<div class="lrn-main">' +
+            '<div class="lrn-stage"><div class="lrn-vp"></div></div>' +
+            '<div class="lrn-now">' +
+              '<div class="lrn-nowt"><span class="lrn-crumb"></span><h4></h4></div>' +
+              '<div class="lrn-nav"><button type="button" class="lrn-b" data-go="-1">' + ic("prev") + '<span>السابق</span></button><button type="button" class="lrn-b pri" data-go="1"><span>التالي</span>' + ic("next") + '</button></div>' +
+            '</div>' +
+            '<div class="lrn-extra"></div>' +
+          '</div>' +
+          '<aside class="lrn-side" aria-label="محتوى الكورس">' +
+            '<div class="lrn-sh"><b>محتوى الكورس</b><span></span></div>' +
+            '<div class="lrn-list"></div>' +
+          '</aside>' +
+        '</div>';
+      document.body.appendChild(dlg);
+      q(".x").addEventListener("click", () => dlg.close());
+      dlg.addEventListener("click", e => { if(e.target === dlg) dlg.close(); });
+      dlg.addEventListener("close", onClose);
+      q(".lrn-nav").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if(b) step(+b.dataset.go); });
+      q(".lrn-list").addEventListener("click", e => {
+        const v = e.target.closest(".lrn-v");
+        if(v){ select(+v.dataset.l, +v.dataset.v, true); return; }
+        const h = e.target.closest(".lrn-lh");
+        if(h){ const sec = h.parentElement, o = !sec.classList.contains("open"); sec.classList.toggle("open", o); h.setAttribute("aria-expanded", String(o)); return; }
+        const ex = e.target.closest(".lrn-ex");
+        if(ex) examOpened(+ex.dataset.l);
+      });
+      q(".lrn-extra").addEventListener("click", e => {
+        const ex = e.target.closest(".lrn-exb"); if(ex) examOpened(C.li);
+        const a = e.target.closest("[data-act]"); if(!a) return;
+        if(a.dataset.act === "first") select(0, 0, true);
+        if(a.dataset.act === "more") dlg.close();
+      });
+    }
+    function examOpened(li){
+      const s = stOf(C.c);
+      if(s.e.indexOf(li) < 0){ s.e.push(li); saveStore(); }
+      setTimeout(() => { drawList(); drawExtra(); }, 50);
+    }
+    const flat = () => { const out = []; C.L.forEach((l, li) => l.videos.forEach((v, vi) => out.push([li, vi]))); return out; };
+    function open(ci, at){
+      if(!dlg) build();
+      const c = COURSES[ci];
+      C = {ci, c, L:lecsOf(c), li:0, vi:0};
+      const s = stOf(c), F = flat();
+      let pos = at && C.L[at[0]] && C.L[at[0]].videos[at[1]] ? at : null;
+      if(!pos && Array.isArray(s.last) && C.L[s.last[0]] && C.L[s.last[0]].videos[s.last[1]]) pos = s.last;
+      if(!pos){ const nx = F.find(p => s.w.indexOf(vk(C.L[p[0]].videos[p[1]])) < 0); pos = nx || F[0] || [0, 0]; }
+      q(".lrn-tag").textContent = "Tesla Courses · " + (c.cat || "");
+      q("#lrnT").textContent = c.title || "";
+      q(".lrn-sh span").textContent = nLec(C.L.length) + " · " + nVid(F.length) + (statsOf(c).dur ? " · " + fmtDur(statsOf(c).dur) : "");
+      if(!dlg.open) dlg.showModal();
+      select(pos[0], pos[1], false);
+      q(".lrn-body").scrollTop = 0; q(".lrn-main").scrollTop = 0;
+    }
+    function select(li, vi, autoplay){
+      const l = C.L[li]; if(!l || !l.videos[vi]) return;
+      C.li = li; C.vi = vi;
+      const v = l.videos[vi], s = stOf(C.c);
+      s.last = [li, vi]; saveStore();
+      const vpEl = q(".lrn-vp"), id = ytId(v.url), title = v.title || ("فيديو " + (vi + 1));
+      vpEl.classList.toggle("v", /\/shorts\//.test(v.url));
+      if(autoplay) play(vpEl, id, title);
+      else {
+        vpEl.innerHTML = '<img alt="" decoding="async" src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg"><span class="vshade"></span><button type="button" class="vplay" aria-label="تشغيل ' + esc(title) + '">' + svg("play") + '</button>';
+        vpEl.querySelector(".vplay").addEventListener("click", () => play(vpEl, id, title));
+      }
+      q(".lrn-crumb").textContent = "المحاضرة " + (li + 1) + (l.title ? ": " + l.title : "") + "  ·  فيديو " + (vi + 1) + " من " + l.videos.length;
+      q(".lrn-now h4").textContent = title;
+      const F = flat(), k = F.findIndex(p => p[0] === li && p[1] === vi);
+      q('[data-go="-1"]').disabled = k <= 0;
+      const nb = q('[data-go="1"]'); nb.disabled = k >= F.length - 1;
+      nb.title = k < F.length - 1 ? "الجاي: " + (C.L[F[k + 1][0]].videos[F[k + 1][1]].title || "") : "";
+      history.replaceState(null, "", "#c-learn-" + (C.ci + 1) + "-" + (li + 1) + "-" + (vi + 1));
+      drawList(); drawExtra(); drawProgress();
+      const on = q(".lrn-v.on"); if(on && on.scrollIntoView) on.scrollIntoView({block:"nearest"});
+    }
+    function play(vpEl, id, title){
+      vpEl.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + esc(title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      watched(C.li, C.vi);
+    }
+    function watched(li, vi){
+      const s = stOf(C.c), key = vk(C.L[li].videos[vi]);
+      if(s.w.indexOf(key) < 0){ s.w.push(key); saveStore(); drawList(); drawExtra(); drawProgress(); render(); }
+    }
+    function step(d){
+      const F = flat(), k = F.findIndex(p => p[0] === C.li && p[1] === C.vi), n = F[k + d];
+      if(d > 0) watched(C.li, C.vi);
+      if(n) select(n[0], n[1], true);
+    }
+    function drawProgress(){
+      const S = statsOf(C.c);
+      q(".lrn-ring .val").style.strokeDasharray = (S.pct * 0.974).toFixed(1) + " 100";
+      q(".lrn-pct").textContent = S.pct + "%";
+      q(".lrn-pg b").textContent = S.done >= S.total && S.total ? "خلّصت الكورس 🎉" : "تقدّمك في الكورس";
+      q(".lrn-pg small").textContent = S.done + " من " + nVid(S.total).replace(/^فيديو واحد$/, "1 فيديو").replace(/^فيديوهين$/, "2 فيديو");
+    }
+    function drawList(){
+      const s = stOf(C.c);
+      q(".lrn-list").innerHTML = C.L.map((l, li) => {
+        const seen = l.videos.filter(v => s.w.indexOf(vk(v)) >= 0).length, all = seen === l.videos.length && l.videos.length > 0;
+        const d = l.videos.reduce((a, v) => a + secs(v.dur), 0), open = li === C.li;
+        const hasEx = /^https?:\/\//.test(l.exam || ""), exDone = s.e.indexOf(li) >= 0;
+        return '<section class="lrn-lec' + (open ? " open" : "") + (all ? " done" : "") + (open ? " cur" : "") + '">' +
+          '<button type="button" class="lrn-lh" aria-expanded="' + open + '">' +
+            '<span class="lrn-ln">' + (all ? ic("check") : (li + 1)) + '</span>' +
+            '<span class="lrn-lt"><small>المحاضرة ' + (li + 1) + '</small><b>' + esc(l.title || ("المحاضرة " + (li + 1))) + '</b><em>' + (l.videos.length ? nVid(l.videos.length) : "امتحان بس") + (d ? " · " + fmtDur(d) : "") + (hasEx ? " · فيها امتحان" : "") + '</em></span>' +
+            (l.videos.length ? '<span class="lrn-lp">' + seen + "/" + l.videos.length + '</span>' : '') + '<span class="lrn-chev">' + ic("chev") + '</span>' +
+          '</button>' +
+          '<div class="lrn-vids">' +
+            l.videos.map((v, vi) => {
+              const on = li === C.li && vi === C.vi, w = s.w.indexOf(vk(v)) >= 0;
+              return '<button type="button" class="lrn-v' + (on ? " on" : "") + (w ? " seen" : "") + '" data-l="' + li + '" data-v="' + vi + '"' + (on ? ' aria-current="true"' : '') + '>' +
+                '<span class="lrn-vth"><img alt="" loading="lazy" decoding="async" src="https://i.ytimg.com/vi/' + vk(v) + '/mqdefault.jpg"><i>' + (on ? '<span class="eq"><b></b><b></b><b></b></span>' : w ? ic("check") : (vi + 1)) + '</i></span>' +
+                '<span class="lrn-vt"><b>' + esc(v.title || ("فيديو " + (vi + 1))) + '</b><small>' + (on ? "شغّال دلوقتي" : w ? "اتفرجت عليه" : "فيديو " + (vi + 1)) + (v.dur ? " · " + esc(v.dur) : "") + '</small></span>' +
+              '</button>';
+            }).join("") +
+            (hasEx ? '<a class="lrn-ex' + (exDone ? " done" : "") + '" href="' + esc(l.exam) + '" target="_blank" rel="noopener" data-l="' + li + '"><span class="lrn-exi">' + ic(exDone ? "check" : "exam") + '</span><span class="lrn-vt"><b>امتحان المحاضرة ' + (li + 1) + '</b><small>' + (exDone ? "فتحته قبل كده · تقدر تدخله تاني" : "اختبر نفسك بعد الفيديوهات") + '</small></span><span class="lrn-exo">' + ic("ext") + '</span></a>' : '') +
+          '</div>' +
+        '</section>';
+      }).join("");
+    }
+    function drawExtra(){
+      const l = C.L[C.li], s = stOf(C.c), S = statsOf(C.c);
+      let h = "";
+      if(S.total && S.done >= S.total){
+        h += '<div class="lrn-fin"><span class="lrn-fini">' + ic("trophy") + '</span><div><b>مبروك! خلّصت كورس «' + esc(C.c.title) + '»</b><span>شطور 👏 كمّل على كورس تاني، أو قولنا عايز تتعلم إيه بعد كده.</span></div>' +
+          '<div class="lrn-fina"><button type="button" class="btn ghost sm" data-act="more">كورسات تانية</button><a class="btn solid sm" target="_blank" rel="noopener" href="' + esc(waLink("أهلاً Tesla Courses، خلّصت كورس «" + (C.c.title || "") + "» وعايز أتعلم بعده: ")) + '">قولنا عايز تتعلم إيه</a></div></div>';
+      }
+      if(/^https?:\/\//.test(l.exam || "")){
+        const seen = l.videos.filter(v => s.w.indexOf(vk(v)) >= 0).length, ready = seen === l.videos.length, done = s.e.indexOf(C.li) >= 0;
+        h += '<div class="lrn-exc' + (ready ? " ready" : "") + '"><span class="lrn-exi">' + ic("exam") + '</span><div><small>امتحان المحاضرة ' + (C.li + 1) + '</small><b>' + (done ? "فتحت الامتحان قبل كده، تقدر تدخله تاني" : ready ? "خلّصت فيديوهات المحاضرة 👏 امتحن نفسك دلوقتي" : "بعد ما تخلص فيديوهات المحاضرة، امتحن نفسك عشان تتأكد إنك فهمت") + '</b>' +
+          (l.videos.length && !ready ? '<span class="lrn-exm"><i style="width:' + Math.round(seen * 100 / l.videos.length) + '%"></i></span>' : '') + '</div>' +
+          '<a class="btn ' + (ready || done ? "solid" : "ghost") + ' sm lrn-exb" href="' + esc(l.exam) + '" target="_blank" rel="noopener"><span>' + (done ? "ادخل الامتحان تاني" : "ابدأ الامتحان") + '</span>' + ic("ext") + '</a></div>';
+      }
+      if(l.desc) h += '<div class="lrn-about"><b>عن المحاضرة</b><p>' + esc(l.desc) + '</p></div>';
+      q(".lrn-extra").innerHTML = h;
+    }
+    function onClose(){
+      const vpEl = q(".lrn-vp"); if(vpEl) vpEl.innerHTML = "";
+      if(/^#c-learn-/.test(location.hash)){
+        if(pushed){ pushed = false; history.back(); }
+        else history.replaceState(null, "", "#c-catalog");
+      }
+      pushed = false;
+    }
+    function fromHash(){
+      const m = location.hash.match(/^#c-learn-(\d+)(?:-(\d+)-(\d+))?$/);
+      if(!m){ if(dlg && dlg.open) dlg.close(); return; }
+      const ci = +m[1] - 1, c = COURSES[ci];
+      if(!c || !statsOf(c).total){ history.replaceState(null, "", "#c-catalog"); const el = $("#c-catalog"); if(el) el.scrollIntoView(); return; }
+      const at = m[2] ? [+m[2] - 1, +m[3] - 1] : null;
+      if(dlg && dlg.open && C && C.ci === ci){ if(at) select(at[0], at[1], false); return; }
+      open(ci, at);
+    }
+    addEventListener("hashchange", fromHash);
+    fromHash();
+    window.__openCourse = ci => { pushed = true; location.hash = "#c-learn-" + (ci + 1); };
   })();
 
   /* ---------- التخصصات المغلقة + فورم التقديم ---------- */
@@ -3449,16 +3815,21 @@ function runSite(){
           HOME
         ]
       }),
-      courses: () => ({
-        say: ["<b>Tesla Courses</b> كورسات تسويق رقمي مجانية بالكامل، من غير اشتراكات ولا رسوم.", "بيقدمها تسلا، مدرب أكاديمي للتسويق في وزارة الشباب بخبرة 6 سنين. والكورسات قربت تنزل 🔥"],
-        opts: [
-          {t:"شوف الكورسات", i:"grad", go:"#c-catalog", ok:"دي الكورسات اللي جاية 👇"},
-          {t:"الفيديو التمهيدي", i:"play", go:"#c-intro", ok:"اتفرج على الفيديو التمهيدي الأول 👇"},
-          {t:"نبّهني أول ما تنزل", i:"bell", wa:"أنا عايز أعرف أول ما كورسات Tesla Courses تنزل"},
-          {t:"عايز كورس في موضوع معين", i:"chat", wa:"أهلاً Tesla Courses، عايز أطلب كورس في موضوع: "},
-          HOME
-        ]
-      }),
+      courses: () => {
+        const live = COURSES.map((c, i) => ({c, i, n:(Array.isArray(c.lectures) ? c.lectures : []).reduce((a, l) => a + (Array.isArray(l && l.videos) ? l.videos.filter(v => v && ytId(v.url)).length : 0), 0)})).filter(x => x.n);
+        return {
+          say: ["<b>Tesla Courses</b> كورسات تسويق رقمي مجانية بالكامل، من غير اشتراكات ولا رسوم.",
+            live.length ? "بيقدمها تسلا، مدرب أكاديمي للتسويق في وزارة الشباب بخبرة 6 سنين. وفيه " + count(live.length, "كورس واحد متاح", "كورسين متاحين", "كورسات متاحة", "كورس متاح") + " دلوقتي، كل كورس محاضرات وفيديوهات وامتحان بعد كل محاضرة 🔥" : "بيقدمها تسلا، مدرب أكاديمي للتسويق في وزارة الشباب بخبرة 6 سنين. والكورسات قربت تنزل 🔥"],
+          opts: [
+            live.length ? {t:"ابدأ كورس «" + live[0].c.title + "»", i:"play", go:"#c-learn-" + (live[0].i + 1), ok:"يلا بينا، الكورس اتفتح 👇"} : null,
+            {t:"شوف الكورسات", i:"grad", go:"#c-catalog", ok:live.length ? "دي كل الكورسات 👇" : "دي الكورسات اللي جاية 👇"},
+            {t:"الفيديو التمهيدي", i:"play", go:"#c-intro", ok:"اتفرج على الفيديو التمهيدي الأول 👇"},
+            live.length ? null : {t:"نبّهني أول ما تنزل", i:"bell", wa:"أنا عايز أعرف أول ما كورسات Tesla Courses تنزل"},
+            {t:"عايز كورس في موضوع معين", i:"chat", wa:"أهلاً Tesla Courses، عايز أطلب كورس في موضوع: "},
+            HOME
+          ].filter(Boolean)
+        };
+      },
       careers: () => ({
         say: ["متاح دلوقتي وظيفة واحدة: <b>سيلز الشركة</b> 💼", "بتسوّق لخدمات وباقات Tesla FDM لأصحاب المطاعم والأنشطة التجارية، وتاخد عمولة على كل صفقة، والشغل كله تحت إشراف كامل من المؤسس."],
         opts: [
@@ -4202,6 +4573,19 @@ function runAdmin(){
       {k:"title", t:"textarea", l:"وصف المشروع"}, {k:"features", t:"strs", l:"مميزات الموقع", add:"ميزة جديدة"},
       {k:"shots", t:"list", l:"صور الموقع", item:"صورة", thumb:"src", sum:x => x.caption || "صورة", add:() => ({src:"", caption:""}), of:[{k:"src", t:"img", l:"لقطة الشاشة", ratio:"1400/694"}, {k:"caption", t:"text", l:"اسم الصورة"}]}]}
   };
+  const vidsOf = l => (l && Array.isArray(l.videos) ? l.videos : []).filter(v => v && ytId(v.url));
+  const lectureChip = x => { const n = vidsOf(x).length; return (n ? n + " فيديو" : "مفيش فيديوهات") + (x.exam ? " · امتحان" : ""); };
+  const courseChip = x => { const L = Array.isArray(x.lectures) ? x.lectures : [], n = L.reduce((a, l) => a + vidsOf(l).length, 0); return n ? "متاح · " + L.length + " محاضرة · " + n + " فيديو" : x.url ? "لينك خارجي" : "قريبًا"; };
+  const ytTitles = {};
+  async function ytTitle(url){
+    const id = ytId(url); if(!id) return "";
+    if(ytTitles[id]) return ytTitles[id];
+    const u = encodeURIComponent("https://www.youtube.com/watch?v=" + id);
+    for(const ep of ["https://www.youtube.com/oembed?format=json&url=", "https://noembed.com/embed?url="]){
+      try { const r = await withTimeout(fetch(ep + u), 6000); if(!r.ok) continue; const j = await r.json(); if(j && j.title) return (ytTitles[id] = String(j.title)); } catch(e){}
+    }
+    return "";
+  }
   const SECTIONS = [
     {id:"settings", g:"عام", l:"الإعدادات العامة", i:"gear", d:"رقم الواتساب والإيميل والسوشيال والفيديوهات الأساسية في الموقع.", schema:{t:"group", of:[
       {k:"whatsapp", t:"text", l:"رقم الواتساب", w:"h", dir:"ltr", hint:"بالصيغة الدولية من غير + ولا مسافات، زي 201115929469"},
@@ -4232,9 +4616,18 @@ function runAdmin(){
     {id:"adsStats", g:"الشركة", l:"أرقام الإعلانات", i:"chart", d:"الأرقام الإجمالية فوق لوحة نتايج الإعلانات الممولة.", schema:{t:"list", item:"رقم", sum:x => (x.value || "") + " " + (x.label || ""), add:() => ({value:"", label:""}), of:[{k:"value", t:"text", l:"الرقم", w:"h", dir:"ltr", ph:"+500"}, {k:"label", t:"text", l:"الوصف", w:"h", ph:"حملة ممولة"}]}},
     {id:"team", g:"الشركة", l:"الفريق", i:"team", d:"أعضاء الفريق بالترتيب: الاسم والدور والصورة.", schema:{t:"list", item:"عضو", thumb:"photo", round:true, sum:x => (x.name || "عضو") + (x.role ? " · " + x.role : ""), add:() => ({name:"", role:"", photo:""}), of:[
       {k:"photo", t:"img", l:"الصورة (بتتقص دايرة)", ratio:"1/1", small:true, w:"h"}, {k:"name", t:"text", l:"الاسم", w:"h"}, {k:"role", t:"text", l:"الدور", w:"h"}]}},
-    {id:"courses", g:"الكورسات", l:"الكورسات", i:"grad", d:"كتالوج Tesla Courses. لو سبت اللينك فاضي بيظهر «قريبًا ستكون متاحة».", schema:{t:"list", item:"كورس", sum:x => x.title, chip:x => x.url ? "متاح" : "قريبًا", add:() => ({title:"", cat:"تسويق", icon:"compass", desc:"", url:""}), of:[
+    {id:"courses", g:"الكورسات", l:"الكورسات والمحاضرات", i:"grad", d:"كل كورس جواه محاضرات، وكل محاضرة فيها فيديوهات ولينك امتحان. أول ما تحط فيديو واحد الكورس بيبقى «متاح الآن».", schema:{t:"list", item:"كورس", sum:x => x.title, chip:courseChip, add:() => ({title:"", cat:"تسويق", icon:"compass", desc:"", lectures:[], url:""}), of:[
       {k:"title", t:"text", l:"اسم الكورس", w:"h"}, {k:"cat", t:"text", l:"التصنيف (بيعمل فلتر)", w:"q"}, {k:"icon", t:"select", l:"الأيقونة", w:"q", opts:C_ICONS},
-      {k:"desc", t:"textarea", l:"وصف قصير"}, {k:"url", t:"url", l:"لينك الكورس (يوتيوب / بلاي ليست / درايف)"}]}},
+      {k:"desc", t:"textarea", l:"وصف قصير"},
+      {k:"lectures", t:"list", l:"محاضرات الكورس", item:"محاضرة", sum:(x, i) => "المحاضرة " + (i + 1) + (x.title ? ": " + x.title : ""), chip:lectureChip, add:() => ({title:"", videos:[], exam:"", desc:""}), of:[
+        {k:"title", t:"text", l:"عنوان المحاضرة", ph:"مثال: يعني إيه تسويق رقمي؟"},
+        {k:"videos", t:"list", l:"فيديوهات المحاضرة", item:"فيديو", compact:true, thumbFn:x => { const id = ytId(x.url); return id ? "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg" : ""; }, sum:(x, i) => x.title || (ytId(x.url) ? "فيديو " + (i + 1) : "فيديو " + (i + 1) + " (من غير لينك)"), chip:x => x.dur || "", add:() => ({url:"", title:"", dur:""}), bulk:(url, title) => ({url, title, dur:""}), of:[
+          {k:"url", t:"yt", l:"لينك الفيديو على يوتيوب", titleKey:"title"},
+          {k:"title", t:"text", l:"عنوان الفيديو", w:"tq", hint:"لو سبته فاضي بنجيبه لوحده من يوتيوب أول ما تحط اللينك"},
+          {k:"dur", t:"text", l:"المدة (اختياري)", w:"q", ph:"12:30", dir:"ltr"}]},
+        {k:"exam", t:"url", l:"لينك امتحان المحاضرة", ph:"https://forms.gle/...", hint:"Google Form أو أي لينك امتحان، وبيظهر للطالب تحت فيديوهات المحاضرة. لو سبته فاضي المحاضرة مش هيبقى ليها امتحان."},
+        {k:"desc", t:"textarea", l:"وصف المحاضرة (اختياري)", hint:"بيظهر تحت الفيديو في صفحة الكورس"}]},
+      {k:"url", t:"url", l:"أو لينك خارجي للكورس كله (لو مش هتضيف محاضرات)", hint:"لو حطيت محاضرات فيها فيديوهات، اللينك ده مش هيتستخدم. ولو مفيش لا محاضرات ولا لينك بيظهر «قريبًا ستكون متاحة»."}]}},
     {id:"coursesFaq", g:"الكورسات", l:"أسئلة الكورسات", i:"help", d:"الأسئلة الشائعة في صفحة الكورسات.", schema:{t:"list", item:"سؤال", sum:x => x.q, add:() => ({q:"", a:""}), of:[{k:"q", t:"text", l:"السؤال"}, {k:"a", t:"textarea", l:"الإجابة", hint:'ممكن تحط لينك كده: <a href="#top">شوف خدمات الشركة</a>'}]}},
     {id:"jobs", g:"التوظيف", l:"التخصصات المقفولة", i:"brief", d:"التخصصات اللي بتظهر «غير متاح التقديم» في صفحة التوظيف.", schema:{t:"list", item:"تخصص", sum:x => x.title, add:() => ({title:"", tag:"", icon:"star", desc:""}), of:[
       {k:"title", t:"text", l:"اسم التخصص", w:"h"}, {k:"tag", t:"text", l:"الشارة", w:"q"}, {k:"icon", t:"select", l:"الأيقونة", w:"q", opts:J_ICONS}, {k:"desc", t:"text", l:"وصف قصير"}]}},
@@ -4332,7 +4725,7 @@ function runAdmin(){
     return g;
   }
   function wrapF(f, inner, extra){
-    return h("div", {class:"af " + (W[f.w] || "w-f") + (extra ? " " + extra : "")},
+    return h("div", {class:"af " + (W[f.w] || "w-f") + (extra ? " " + extra : ""), "data-key":f.k || null},
       f.l ? h("label", {class:"af-l", text:f.l}) : null, inner, f.hint ? h("small", {class:"af-hint", text:f.hint}) : null);
   }
   function field(f, obj, onCh){
@@ -4364,7 +4757,18 @@ function runAdmin(){
         const inp = h("input", {class:"af-in", type:"url", dir:"ltr", placeholder:"https://youtu.be/..."}); inp.value = v || "";
         const pv = h("div", {class:"af-yt"});
         const draw = () => { const id = ytId(inp.value); pv.innerHTML = id ? '<img src="https://i.ytimg.com/vi/' + id + '/mqdefault.jpg" alt=""><span>' + ic("check") + 'لينك يوتيوب صحيح</span>' : (inp.value ? '<span class="bad">اللينك ده مش لينك يوتيوب</span>' : ""); };
-        inp.addEventListener("input", () => { obj[f.k] = inp.value.trim(); draw(); onCh(); });
+        let tmr = 0;
+        inp.addEventListener("input", () => {
+          obj[f.k] = inp.value.trim(); draw(); onCh();
+          if(f.titleKey && ytId(inp.value) && !String(obj[f.titleKey] || "").trim()){
+            clearTimeout(tmr);
+            tmr = setTimeout(async () => {
+              const t = await ytTitle(inp.value); if(!t || String(obj[f.titleKey] || "").trim()) return;
+              const g = pv.closest(".af-grid"), ti = g && g.querySelector('.af[data-key="' + f.titleKey + '"] input');
+              if(ti){ ti.value = t; ti.dispatchEvent(new Event("input", {bubbles:true})); } else { obj[f.titleKey] = t; onCh(); }
+            }, 500);
+          }
+        });
         draw();
         return wrapF(f, h("div", {}, inp, pv));
       }
@@ -4479,17 +4883,18 @@ function runAdmin(){
       const setTitle = () => { const s = (sp.sum || f.sum) ? (sp.sum || f.sum)(it, i) : ""; title.textContent = s && String(s).trim() ? s : (f.item || "عنصر") + " " + (i + 1); };
       setTitle();
       const thumbKey = sp.thumb || f.thumb;
-      const th = thumbKey ? h("img", {class:"al-th" + (f.round ? " round" : ""), alt:""}) : null;
-      const drawThumb = () => { if(!th) return; const v = getPath(it, thumbKey); th.hidden = !v; if(v) setImg(th, v); };
+      const th = thumbKey || f.thumbFn ? h("img", {class:"al-th" + (f.round ? " round" : "") + (f.thumbFn ? " wide" : ""), alt:""}) : null;
+      const drawThumb = () => { if(!th) return; const v = f.thumbFn ? f.thumbFn(it) : getPath(it, thumbKey); th.hidden = !v; if(v) setImg(th, v); };
       drawThumb();
-      const chipTxt = f.types ? sp.l : (f.chip ? f.chip(it) : "");
-      const chip = chipTxt ? h("span", {class:"al-chip", text:chipTxt}) : null;
+      const chip = f.types || f.chip ? h("span", {class:"al-chip"}) : null;
+      const setChip = () => { if(!chip) return; const t = f.types ? sp.l : f.chip(it); chip.textContent = t || ""; chip.hidden = !t; };
+      setChip();
       const body = h("div", {class:"al-body"});
       const c = h("div", {class:"al-card" + (open ? " open" : "") + (f.compact ? " compact" : "")});
       const toggle = () => {
         const o = !c.classList.contains("open");
         c.classList.toggle("open", o);
-        if(o){ S.opened.add(it); if(!body.firstChild) body.appendChild(fields(sp.of, it, () => { setTitle(); drawThumb(); onCh(); })); }
+        if(o){ S.opened.add(it); if(!body.firstChild) body.appendChild(fields(sp.of, it, () => { setTitle(); setChip(); drawThumb(); onCh(); })); }
         else S.opened.delete(it);
       };
       const move = d => { const a = arr(), j = i + d; if(j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; render(); onCh(); };
@@ -4514,14 +4919,30 @@ function runAdmin(){
         const [m] = a.splice(from, 1); a.splice(i, 0, m); render(); onCh();
       });
       c.appendChild(head); c.appendChild(body);
-      if(open) body.appendChild(fields(sp.of, it, () => { setTitle(); drawThumb(); onCh(); }));
+      if(open) body.appendChild(fields(sp.of, it, () => { setTitle(); setChip(); drawThumb(); onCh(); }));
       return c;
     }
     const addNew = obj2 => { arr().push(obj2); S.opened.add(obj2); render(); onCh(); const cards = $$(".al-card", items); if(cards.length){ const last = cards[cards.length - 1]; last.scrollIntoView({block:"center", behavior:"smooth"}); const fi = last.querySelector("input,textarea"); if(fi) setTimeout(() => fi.focus({preventScroll:true}), 300); } };
     let addBar;
     if(f.types){
       addBar = h("div", {class:"al-addbar"}, h("span", {text:"إضافة:"}), Object.keys(f.types).map(k => h("button", {type:"button", class:"ad-add", html:ic(f.types[k].i) + "<span>" + esc(f.types[k].l) + "</span>", onclick:() => addNew(f.types[k].add())})));
-    } else addBar = h("div", {class:"al-addbar"}, h("button", {type:"button", class:"ad-add", html:ic("plus") + "<span>إضافة " + esc(f.item || "عنصر") + "</span>", onclick:() => addNew(f.add ? f.add() : {})}));
+    } else addBar = h("div", {class:"al-addbar"}, h("button", {type:"button", class:"ad-add", html:ic("plus") + "<span>إضافة " + esc(f.item || "عنصر") + "</span>", onclick:() => addNew(f.add ? f.add() : {})}),
+      f.bulk ? h("button", {type:"button", class:"ad-add ghost", html:ic("link") + "<span>الصق كذا لينك مرة واحدة</span>", onclick:bulkAdd}) : null);
+    async function bulkAdd(){
+      const ta = h("textarea", {class:"af-in", rows:8, dir:"ltr", placeholder:"https://youtu.be/AAAAAAAAAAA\nhttps://youtu.be/BBBBBBBBBBB\nعنوان الفيديو | https://youtu.be/CCCCCCCCCCC"});
+      const ok = await modal("إضافة كذا فيديو مرة واحدة", h("div", {}, h("p", {class:"ad-mtext", text:"الصق لينك كل فيديو في سطر لوحده، والعناوين بتتجاب لوحدها من يوتيوب. ولو عايز تكتب العنوان بنفسك، اكتبه قبل اللينك وبعده علامة |"}), ta, h("small", {class:"af-hint", text:"لينك البلاي ليست كلها مش هينفع، لازم لينك كل فيديو."})), [{t:"رجوع", v:false}, {t:"ضيف الفيديوهات", v:true, cls:"pri"}]);
+      if(!ok) return;
+      const added = [];
+      ta.value.split(/\n+/).forEach(line => {
+        const m = line.match(/https?:\/\/\S+/), url = m ? m[0] : (ytId(line.trim()) ? line.trim() : "");
+        if(!url || !ytId(url)) return;
+        const title = line.replace(url, "").replace(/^[\s|:\u2013\u2014-]+|[\s|:\u2013\u2014-]+$/g, "").trim();
+        const it = f.bulk(url, title); arr().push(it); added.push(it);
+      });
+      if(!added.length){ toast("مالقيتش لينكات يوتيوب في الكلام اللي لزقته", "err"); return; }
+      render(); onCh(); toast("اتضاف " + added.length + " فيديو ✓", "ok");
+      for(const it of added){ if(!it.title){ const t = await ytTitle(it.url); if(t && !it.title){ it.title = t; render(); onCh(); } } }
+    }
     render();
     const head = f.l ? h("div", {class:"al-top"}, h("h3", {text:f.l}), n) : null;
     return h("div", {class:"al " + (W[f.w] || "w-f") + (f.root ? " root" : "")}, head, items, addBar);
@@ -4536,6 +4957,12 @@ function runAdmin(){
     if(Array.isArray(o)){ const r = []; for(const x of o){ if(typeof x === "string" && !x.trim()) continue; r.push(await packForSave(x)); } return r; }
     if(o && typeof o === "object"){ const r = {}; for(const k in o){ if(o[k] !== undefined && typeof o[k] !== "function") r[k] = await packForSave(o[k]); } return r; }
     return o;
+  }
+  function warnOf(id, data){
+    if(id !== "courses" || !Array.isArray(data)) return "";
+    let bad = 0;
+    data.forEach(c => (Array.isArray(c.lectures) ? c.lectures : []).forEach(l => (Array.isArray(l.videos) ? l.videos : []).forEach(v => { if(!ytId(v && v.url)) bad++; })));
+    return bad ? "ملحوظة: فيه " + (bad === 1 ? "فيديو واحد" : bad === 2 ? "فيديوهين" : bad + " فيديوهات") + " من غير لينك يوتيوب صحيح، ومش هيظهروا للطلبة لحد ما تصلّح اللينك." : "";
   }
   function validate(id, data){
     if(id === "settings" && !String(data.whatsapp || "").replace(/\D/g, "")) return "لازم تكتب رقم الواتساب";
@@ -4555,6 +4982,7 @@ function runAdmin(){
       setDirty(false);
       const note = $(".ad-note", view); if(note) note.remove();
       toast("اتحفظ ✓ التعديلات ظهرت على الموقع", "ok");
+      const w = warnOf(id, packed); if(w) setTimeout(() => toast(w, "err"), 600);
     } catch(e){ console.error(e); toast(errText(e), "err"); }
     finally { S.saving = false; saveBar.classList.remove("busy"); $(".pri", saveBar).textContent = "حفظ التغييرات"; }
   }
@@ -4740,7 +5168,7 @@ function runAdmin(){
       stat("gem", String((dd("packages") || []).length + ((dd("adsPackages") || {}).list || []).length + ((dd("contentPackages") || {}).shoot || []).length + ((dd("contentPackages") || {}).design || []).length), "باقة في الموقع", "#admin/packages"),
       stat("team", String((dd("team") || []).length), "عضو في الفريق", "#admin/team"));
     const upd = c.updatedAt ? new Date(c.updatedAt).toLocaleString("ar-EG", {dateStyle:"medium", timeStyle:"short"}) : "";
-    const quick = h("div", {class:"ad-quick"}, [["texts", "عدّل أي كلام في الموقع", "دوس على الكلام وغيّره مكانه", "text"], ["packages", "الباقات والأسعار", "شاملة وتمويل ومحتوى", "gem"], ["works", "ضيف شغل جديد", "فيديوهات وصور ومواقع", "play"], ["strip", "الشريط المتحرك", "صور الإعلانات والتصميمات", "strip"], ["team", "الفريق", "أسماء وصور", "team"], ["settings", "الواتساب والسوشيال", "أرقام ولينكات", "gear"]].map(q => h("a", {class:"ad-q", href:"#admin/" + q[0]}, icn(q[3]), h("div", {}, h("b", {text:q[1]}), h("span", {text:q[2]})), h("span", {class:"ad-qa", html:ic("up")}))));
+    const quick = h("div", {class:"ad-quick"}, [["texts", "عدّل أي كلام في الموقع", "دوس على الكلام وغيّره مكانه", "text"], ["packages", "الباقات والأسعار", "شاملة وتمويل ومحتوى", "gem"], ["works", "ضيف شغل جديد", "فيديوهات وصور ومواقع", "play"], ["courses", "الكورسات والمحاضرات", "فيديوهات وامتحانات", "grad"], ["team", "الفريق", "أسماء وصور", "team"], ["settings", "الواتساب والسوشيال", "أرقام ولينكات", "gear"]].map(q => h("a", {class:"ad-q", href:"#admin/" + q[0]}, icn(q[3]), h("div", {}, h("b", {text:q[1]}), h("span", {text:q[2]})), h("span", {class:"ad-qa", html:ic("up")}))));
     const recentBody = h("div", {});
     const recent = h("div", {class:"ad-card"}, h("div", {class:"ad-card-h"}, h("h3", {text:"آخر الرسايل"}), h("a", {href:"#admin/leads", class:"ad-link", text:"كل الرسايل"})), recentBody);
     const fillRecent = () => {
