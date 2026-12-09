@@ -3604,7 +3604,7 @@ html:not([data-view="admin"]) body .ft-col a,html:not([data-view="admin"]) body 
       "تكتب إعلان وتختار صورة أو فيديو يوقّف اللي بيقلّب",
       "تقرا أرقام الإعلان وتعرف تطوّره أو توقفه إمتى"
     ],
-    instapay: "",      // رقم أو عنوان إنستا باي اللي الناس هتحوّل عليه
+    instapay: "01115929469", // رقم إنستا باي اللي الناس هتحوّل عليه
     instapayLink: "",  // لينك الدفع بإنستا باي (اختياري)
     etisalat: "",      // رقم اتصالات كاش
     payNote: "",       // ملاحظة بتظهر تحت بيانات الدفع (اختياري)
@@ -4520,7 +4520,6 @@ function runSite(){
     const timeOf = s => wsTime(s.from) + " – " + wsTime(s.to);
     const seatsTxt = n => count(n, "مقعد واحد", "مقعدين", "مقاعد", "مقعد");
     const toLat = s => String(s == null ? "" : s).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
-    const waOf = s => waLink("أهلاً Tesla FDM، عايز أحجز في ورشة «" + title + "»" + (s ? " ميعاد " + dayOf(s) + " (" + timeOf(s) + ")" : ""));
     const LSK = "tfdm-ws";
     let mine = [];
     try { mine = JSON.parse(localStorage.getItem(LSK) || "[]"); if(!Array.isArray(mine)) mine = []; } catch(e){ mine = []; }
@@ -4532,10 +4531,10 @@ function runSite(){
       const now = Date.now();
       if(s.end <= now) return {k:"past", t:"خلصت"};
       if(s.start <= now) return {k:"past", t:"بدأت"};
-      if(!online) return {k:"wa", t:"احجز على واتساب"};
-      if(!seats) return seatsErr ? {k:"wa", t:"احجز على واتساب"} : {k:"load", t:"بنشوف المقاعد…"};
+      if(!online) return {k:"soon", t:"الحجز هيفتح قريب"};
+      if(!seats) return seatsErr ? {k:"open", t:"متاح للحجز"} : {k:"load", t:"بنشوف المقاعد…"};
       const x = seats[s.id];
-      if(!x) return {k:"wa", t:"احجز على واتساب"};
+      if(!x) return {k:"open", t:"فاضل " + seatsTxt(s.max), left:s.max, max:s.max};   // لسه محدش حجز في الميعاد ده
       const max = Math.max(0, +x.max || s.max), left = Math.max(0, max - (+x.count || 0));
       if(x.closed) return {k:"closed", t:"الحجز اتقفل", left:0, max};
       if(!left) return {k:"full", t:"كامل العدد", left:0, max};
@@ -4553,15 +4552,14 @@ function runSite(){
         const inner = '<span class="ws-d"><b>' + d.d + '</b><small>' + esc(d.mon) + '</small></span>' +
           '<span class="ws-m"><b>' + esc(d.day) + ' <i>· الجلسة ' + s.n + '</i></b><small>' + esc(timeOf(s)) + '</small></span>' +
           '<span class="ws-st"><em>' + esc(st.t) + '</em>' + (st.max ? '<i class="ws-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></i>' : '') + '</span>';
-        if(st.k === "wa") return '<a class="ws-s wa" href="' + esc(waOf(s)) + '" target="_blank" rel="noopener">' + inner + '</a>';
         if(canBook(st) || st.k === "load") return '<button type="button" class="ws-s ' + st.k + '" data-sid="' + esc(s.id) + '" aria-label="احجز ' + esc(dayOf(s)) + '، ' + esc(st.t) + '">' + inner + '</button>';
         return '<div class="ws-s ' + st.k + '" aria-disabled="true">' + inner + '</div>';
       };
       const my = mine.filter(m => SS.some(s => s.id === m.sid));
       let cta;
-      if(!any) cta = '<a class="btn solid ws-cta" target="_blank" rel="noopener" href="' + esc(waLink("أهلاً Tesla FDM، عايز أعرف مواعيد ورشة «" + title + "» الجاية")) + '"><span>المواعيد دي خلصت · بلّغني بالجاية</span>' + svg("arrow") + '</a>';
-      else if(!online || seatsErr) cta = '<a class="btn solid ws-cta" target="_blank" rel="noopener" href="' + esc(waOf(null)) + '">' + ic("wa") + '<span>احجز مكانك على واتساب</span></a>';
-      else if(!bookable.length) cta = '<a class="btn solid ws-cta" target="_blank" rel="noopener" href="' + esc(waLink("أهلاً Tesla FDM، مواعيد ورشة «" + title + "» اتملت، بلّغني لو فيه ميعاد جديد")) + '"><span>كل المواعيد اتملت · بلّغني بالجديد</span>' + svg("arrow") + '</a>';
+      if(!any) cta = '<span class="btn ghost ws-cta" aria-disabled="true">المواعيد دي خلصت، تابعنا عشان المواعيد الجاية</span>';
+      else if(!online) cta = '<span class="btn ghost ws-cta" aria-disabled="true">الحجز هيفتح قريب</span>';
+      else if(!bookable.length) cta = '<span class="btn ghost ws-cta" aria-disabled="true">كل المواعيد اتملت</span>';
       else cta = '<button type="button" class="btn solid ws-cta" data-book><span>احجز مكانك دلوقتي</span>' + svg("arrow") + '</button>';
       card.innerHTML =
         '<div class="ws-info">' +
@@ -4578,7 +4576,7 @@ function runSite(){
           '<div class="ws-list">' + SS.map(row).join("") + '</div>' +
           cta +
           (my.length ? '<div class="ws-mine">' + ic("ticket") + '<span>' + my.map(m => { const s = SS.find(x => x.id === m.sid); return 'حجزت ' + esc(dayOf(s)) + ' · رقم الحجز <b dir="ltr">' + esc(m.code) + '</b>'; }).join("<br>") + '<small>هنكلمك على واتساب أول ما نراجع التحويل.</small></span></div>' : '') +
-          '<p class="ws-safe">' + ic("shield") + '<span>' + (online ? "بتحوّل الرسوم وترفع صورة التحويل، وإحنا بنراجعها ونكلمك على واتساب ونضيفك لجروب الورشة." : "ابعتلنا على واتساب بالميعاد اللي يناسبك، وهنبعتلك طريقة الدفع ونأكد حجزك.") + '</span></p>' +
+          '<p class="ws-safe">' + ic("shield") + '<span>' + "كل الحجز من هنا: بتختار الميعاد، وتحوّل الرسوم، وترفع صورة التحويل وتأكد. وإحنا بنراجع التحويل ونضيفك لجروب الورشة." + '</span></p>' +
         '</div>';
     }
     card.addEventListener("click", e => {
@@ -4586,15 +4584,18 @@ function runSite(){
       openBook(b.dataset.sid || null);
     });
 
-    /* شارة الورشة في أول صفحة الكورسات */
+    /* شارة «احجز الورشة» في أول البوابة والشركة والكورسات: بتنقلك لفورم الحجز على طول */
     (function(){
-      const row = $("#courses .chero .cta-row"), up = SS.filter(s => s.start > Date.now()); if(!row || !up.length) return;
+      const up = SS.filter(s => s.start > Date.now()); if(!up.length || !online) return;
       const a = up[0], z = up[up.length - 1], da = wsDay(a), dz = wsDay(z);
       const range = a === z ? da.d + " " + da.mon : da.mon === dz.mon ? da.d + " – " + dz.d + " " + dz.mon : da.d + " " + da.mon + " – " + dz.d + " " + dz.mon;
-      const el = document.createElement("a");
-      el.className = "ws-chip"; el.href = "#c-workshop";
-      el.innerHTML = '<i class="ws-dot"></i><b>جديد: ورشة لايف</b><span>' + esc(title) + ' · ' + esc(range) + '</span>' + svg("arrow");
-      row.after(el);
+      [["#courses .chero .cta-row", "after"], ["#agency .hero .cta-row", "after"], ["#gate .glead", "after"]].forEach(([sel]) => {
+        const row = $(sel); if(!row) return;
+        const el = document.createElement("a");
+        el.className = "ws-chip"; el.href = "#c-book";
+        el.innerHTML = '<i class="ws-dot"></i><b>احجز ورشة لايف</b><span>' + esc(title) + ' · ' + esc(range) + ' · ' + money(price) + ' جنيه</span>' + svg("arrow");
+        row.after(el);
+      });
     })();
 
     /* المقاعد الفاضية: بنقراها لما القسم يقرّب يظهر، ولما نافذة الحجز تتفتح */
@@ -4692,13 +4693,12 @@ function runSite(){
       ["dragleave", "drop"].forEach(t => up.addEventListener(t, e => { e.preventDefault(); up.classList.remove("drag"); if(t === "drop") take(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); }));
       q(".wsf-chg").addEventListener("click", () => fin.click());
       q(".wsf").addEventListener("submit", submit);
-      q(".wsf-done").addEventListener("click", e => { if(e.target.closest("[data-close]")) dlg.close(); });
+      q(".wsf-done").addEventListener("click", e => { if(e.target.closest("[data-close]")) dlg.close(); if(e.target.closest("[data-again]")){ const keep = cur; resetForm(); cur = keep && canBook(stOf(keep)) ? keep : SS.find(x => canBook(stOf(x))) || null; drawSes(); drawPay(); q(".wsd-b").scrollTop = 0; } });
     }
-    function msg(t, withWa){
+    function msg(t){
       const m = q(".wsf-msg"); m.innerHTML = "";
       if(!t) return;
       m.textContent = t;
-      if(withWa){ const a = document.createElement("a"); a.className = "inl"; a.target = "_blank"; a.rel = "noopener"; a.href = waOf(cur); a.textContent = " احجز على واتساب"; m.appendChild(a); }
     }
     function drawSes(){
       const now = Date.now(), list = SS.filter(s => s.start > now);
@@ -4706,7 +4706,7 @@ function runSite(){
       q(".wsf-ses").innerHTML = list.map(s => {
         const st = stOf(s), ok = canBook(st) || st.k === "load";
         if(!ok && cur && cur.id === s.id) cur = null;
-        return '<label class="wsf-s ' + st.k + '"><input type="radio" name="ses" value="' + esc(s.id) + '"' + (cur && cur.id === s.id ? " checked" : "") + (ok ? "" : " disabled") + '><span><b>' + esc(dayOf(s)) + '</b><small>' + esc(timeOf(s)) + '</small><em>' + esc(st.k === "wa" ? "مش متاح أونلاين" : st.t) + '</em></span></label>';
+        return '<label class="wsf-s ' + st.k + '"><input type="radio" name="ses" value="' + esc(s.id) + '"' + (cur && cur.id === s.id ? " checked" : "") + (ok ? "" : " disabled") + '><span><b>' + esc(dayOf(s)) + '</b><small>' + esc(timeOf(s)) + '</small><em>' + esc(st.t) + '</em></span></label>';
       }).join("") || '<p class="wsf-pn">مفيش مواعيد متاحة دلوقتي.</p>';
     }
     function drawPay(){
@@ -4736,7 +4736,7 @@ function runSite(){
       if(!q(".wsf-done").hidden) resetForm();
       const s = sid ? SS.find(x => x.id === sid) : null;
       cur = s && (canBook(stOf(s)) || stOf(s).k === "load") ? s : null;
-      if(!cur) cur = SS.find(x => canBook(stOf(x))) || null;
+      if(!cur) cur = SS.find(x => canBook(stOf(x)) || stOf(x).k === "load") || null;
       drawSes(); drawPay();
       if(!dlg.open){
         if(!fromLink){ pushed = true; history.pushState(null, "", "#c-book" + (cur ? "-" + cur.n : "")); }
@@ -4745,7 +4745,9 @@ function runSite(){
       q(".wsd-b").scrollTop = 0;
       loadSeats(true).then(() => {
         if(!dlg.open) return;
-        if(sid && s && !cur) msg("الميعاد ده اتملى أو اتقفل، اختار ميعاد تاني.");
+        if(cur && !canBook(stOf(cur))){ if(sid && s && cur === s) msg("الميعاد ده اتملى أو اتقفل، اختار ميعاد تاني."); cur = null; }
+        if(!cur) cur = SS.find(x => canBook(stOf(x))) || null;
+        drawSes();
       });
     }
     async function submit(e){
@@ -4765,7 +4767,7 @@ function runSite(){
       btn.classList.add("busy"); btn.disabled = true; sp.textContent = "بنسجّل حجزك…"; msg("");
       const s = cur;
       try {
-        const r = await CMS.book({session:s.id, prefix:"W" + s.n, name, phone, payPhone, method:meth, amount:price}, proof);
+        const r = await CMS.book({session:s.id, prefix:"W" + s.n, name, phone, payPhone, method:meth, amount:price, max:s.max, startsAt:s.start}, proof);
         mine.push({id:r.id, code:r.code, sid:s.id, t:Date.now()});
         try { localStorage.setItem(LSK, JSON.stringify(mine.slice(-10))); } catch(x){}
         done(r, s, name, phone);
@@ -4775,7 +4777,7 @@ function runSite(){
         if(c === "ws-full") msg("للأسف الميعاد ده اتملى دلوقتي 😔 اختار ميعاد تاني.");
         else if(c === "ws-closed" || c === "ws-past") msg("الحجز في الميعاد ده اتقفل. اختار ميعاد تاني.");
         else if(/unavailable|network|deadline/.test(c) || /Failed to fetch|timeout|network/i.test(err && err.message || "")) msg("مفيش اتصال بالنت. اتأكد من النت وجرّب تاني.");
-        else { console.warn("[Tesla FDM] الحجز:", c || err); msg("مقدرناش نسجّل الحجز دلوقتي. جرّب تاني بعد دقيقة، أو", true); }
+        else { console.warn("[Tesla FDM] الحجز:", c || err); msg("مقدرناش نسجّل الحجز دلوقتي. اتأكد من النت ودوس «أكّد الحجز» تاني بعد دقيقة."); }
         await loadSeats(true);
         const m = q(".wsf-msg"); if(m.textContent) m.scrollIntoView({block:"center", behavior:"smooth"});
       } finally {
@@ -4788,9 +4790,9 @@ function runSite(){
       box.innerHTML =
         '<span class="wsf-ok">' + ic("check") + '</span>' +
         '<h4>حجزك اتسجل</h4>' +
-        '<p>استلمنا بياناتك وصورة التحويل. هنراجع التحويل ونكلمك على واتساب على رقم <b dir="ltr">' + esc(phone) + '</b> ونضيفك لجروب الورشة.</p>' +
+        '<p>استلمنا بياناتك وصورة التحويل، ومش محتاج تبعت حاجة تانية. هنراجع التحويل ونضيفك لجروب الورشة على رقم <b dir="ltr">' + esc(phone) + '</b>. احتفظ برقم الحجز.</p>' +
         '<div class="wsf-tk"><div><small>رقم الحجز</small><b dir="ltr">' + esc(r.code) + '</b></div><div><small>الميعاد</small><b>' + esc(dayOf(s)) + '</b><span>' + esc(timeOf(s)) + ' بتوقيت القاهرة</span></div></div>' +
-        '<div class="wsf-da"><a class="btn solid sm" target="_blank" rel="noopener" href="' + esc(waLink("أهلاً Tesla FDM 👋 أنا " + name + "، حجزت في ورشة «" + title + "» ميعاد " + dayOf(s) + " (" + timeOf(s) + ")، ورقم الحجز " + r.code + ".")) + '">' + ic("wa") + '<span>ابعتلنا على واتساب</span></a><button type="button" class="btn ghost sm" data-close>تمام</button></div>';
+        '<div class="wsf-da"><button type="button" class="btn solid sm" data-close>تمام</button><button type="button" class="btn ghost sm" data-again>احجز لحد تاني</button></div>';
       q(".wsd-b").scrollTop = 0;
     }
 
@@ -5195,7 +5197,7 @@ function runSite(){
           {t:"عايز أسوّق لنشاطي", i:"rocket", to:"services"},
           {t:"الباقات والأسعار", i:"gem", to:"packages"},
           {t:"شغلنا السابق", i:"play", to:"works"},
-          ...(wsLive() ? [{t:"ورشة الإعلان الممول 🔥", i:"ads", go:"#c-workshop", ok:"دي الورشة ومواعيدها، اختار ميعادك واحجز 👇"}] : []),
+          ...(wsLive() ? [{t:"ورشة الإعلان الممول 🔥", i:"ads", go:"#c-book", ok:"اختار ميعادك واملى بيانات الحجز هنا 👇"}] : []),
           {t:"الكورسات المجانية", i:"grad", to:"courses"},
           {t:"عايز أشتغل معاكم", i:"brief", to:"careers"},
           {t:"مين ورا Tesla FDM؟", i:"bolt", to:"about"},
@@ -5239,7 +5241,7 @@ function runSite(){
             live.length ? "بيقدمها تسلا، مدرب أكاديمي للتسويق في وزارة الشباب بخبرة 6 سنين. وفيه " + count(live.length, "كورس واحد متاح", "كورسين متاحين", "كورسات متاحة", "كورس متاح") + " دلوقتي، كل كورس محاضرات وفيديوهات وامتحان بعد كل محاضرة 🔥" : "بيقدمها تسلا، مدرب أكاديمي للتسويق في وزارة الشباب بخبرة 6 سنين. والكورسات قربت تنزل 🔥"],
           opts: [
             live.length ? {t:"ابدأ كورس «" + live[0].c.title + "»", i:"play", go:"#c-learn-" + (live[0].i + 1), ok:"يلا بينا، الكورس اتفتح 👇"} : null,
-            wsLive() ? {t:"احجز ورشة الإعلان الممول (" + WORKSHOP.price + " جنيه)", i:"ads", go:"#c-workshop", ok:"دي تفاصيل الورشة ومواعيدها، اختار ميعادك واحجز 👇"} : null,
+            wsLive() ? {t:"احجز ورشة الإعلان الممول (" + WORKSHOP.price + " جنيه)", i:"ads", go:"#c-book", ok:"اختار ميعادك واملى بيانات الحجز هنا 👇"} : null,
             {t:"شوف الكورسات", i:"grad", go:"#c-catalog", ok:live.length ? "دي كل الكورسات 👇" : "دي الكورسات اللي جاية 👇"},
             {t:"الفيديو التمهيدي", i:"play", go:"#c-intro", ok:"اتفرج على الفيديو التمهيدي الأول 👇"},
             live.length ? null : {t:"نبّهني أول ما تنزل", i:"bell", wa:"أنا عايز أعرف أول ما كورسات Tesla Courses تنزل"},
@@ -5556,7 +5558,7 @@ function applySection(id, d){
     case "coursesFaq": if(arr(d)) COURSES_FAQ = d; break;
     case "jobs": if(arr(d)) JOBS = d; break;
     case "sales": if(d && typeof d === "object") SALES = Object.assign({}, SALES, d); break;
-    case "workshop": if(d && typeof d === "object") WORKSHOP = Object.assign({}, WORKSHOP, d); break;
+    case "workshop": if(d && typeof d === "object"){ d = Object.assign({}, d); ["instapay", "instapayLink", "etisalat"].forEach(k => { if(!String(d[k] || "").trim()) delete d[k]; }); WORKSHOP = Object.assign({}, WORKSHOP, d); } break;
   }
 }
 function finalizeWorks(){
@@ -5677,8 +5679,10 @@ const CMS = (function(){
     for(let tries = 0; tries < 5; tries++){
       const sref = F.doc(db, "seats", o.session);
       const snap = await F.getDoc(sref);
-      if(!snap.exists()) throw wsErr("ws-closed");
-      const x = snap.data(), seat = (+x.seq || 0) + 1, cnt = (+x.count || 0) + 1;
+      // أول حجز في الميعاد: بيعمل عداد المقاعد بنفسه (من غير ما الأدمن يدخل الأول)
+      const fresh = !snap.exists();
+      if(fresh && !(o.max >= 1)) throw wsErr("ws-closed");
+      const x = fresh ? {max:o.max, count:0, seq:0, closed:false, startsAt:o.startsAt} : snap.data(), seat = (+x.seq || 0) + 1, cnt = (+x.count || 0) + 1;
       if(x.closed) throw wsErr("ws-closed");
       if(cnt > (+x.max || 0)) throw wsErr("ws-full");
       if(x.startsAt && ms(x.startsAt) <= Date.now() - 60000) throw wsErr("ws-past");
@@ -5691,7 +5695,8 @@ const CMS = (function(){
         status:"new", createdAt:F.serverTimestamp(), page:String(location.hash || "#").slice(0, 60)
       });
       b.set(F.doc(db, "proofs", id), { data:proof, createdAt:F.serverTimestamp() });
-      b.update(sref, { seq:seat, count:cnt });
+      if(fresh) b.set(sref, { max:Math.round(o.max), count:1, seq:1, closed:false, startsAt:F.Timestamp.fromMillis(o.startsAt) });
+      else b.update(sref, { seq:seat, count:cnt });
       try { await b.commit(); return { id, code, seat, left:(+x.max || 0) - cnt }; }
       catch(e){
         // حد تاني حجز نفس المقعد في نفس اللحظة: نقرا العداد تاني ونجرّب المقعد اللي بعده
@@ -6618,7 +6623,7 @@ function runAdmin(){
   addEventListener("keydown", e => { if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s" && S.user){ e.preventDefault(); save(); } });
 
   /* ---------- شاشات قبل الدخول ---------- */
-  const RULES = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n    function isAdmin() {\n      return request.auth != null\n        && request.auth.token.email == '" + (ADMIN || "ADMIN_EMAIL") + "';\n    }\n    function str(f, n) {\n      return !(f in request.resource.data)\n        || (request.resource.data[f] is string && request.resource.data[f].size() <= n);\n    }\n\n    // Site content: public read, admin write\n    match /site/{doc} {\n      allow read: if true;\n      allow write: if isAdmin();\n    }\n    // Images\n    match /media/{id} {\n      allow read: if true;\n      allow write: if isAdmin();\n    }\n    match /mediaThumbs/{id} {\n      allow read, write: if isAdmin();\n    }\n    // Leads: visitors can only create, admin reads/updates/deletes\n    match /leads/{id} {\n      allow create: if request.resource.data.keys().hasOnly(['type','status','page','createdAt','name','phone','business','area','need','notes','role','exp','link','about'])\n        && request.resource.data.type in ['contact', 'job']\n        && request.resource.data.status == 'new'\n        && request.resource.data.createdAt == request.time\n        && str('name', 200) && str('phone', 200) && str('business', 200) && str('area', 200)\n        && str('need', 200) && str('role', 200) && str('exp', 200) && str('link', 200)\n        && str('page', 60) && str('notes', 1500) && str('about', 1500);\n      allow read, update, delete: if isAdmin();\n    }\n    // Paid workshop: seat counters (public read; visitors can only take the next free seat)\n    match /seats/{sid} {\n      allow read: if true;\n      allow create, delete: if isAdmin();\n      allow update: if isAdmin() || (\n        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seq', 'count'])\n        && request.resource.data.seq == resource.data.seq + 1\n        && request.resource.data.count == resource.data.count + 1\n        && request.resource.data.count <= resource.data.max\n        && resource.data.get('closed', false) == false\n        && (!('startsAt' in resource.data) || request.time < resource.data.startsAt)\n        && existsAfter(/databases/$(database)/documents/bookings/$(sid + '_' + string(request.resource.data.seq)))\n      );\n    }\n    // Workshop bookings: created in one batch with the seat + the transfer screenshot\n    match /bookings/{bid} {\n      allow create: if request.resource.data.keys().hasOnly(['session', 'seat', 'code', 'name', 'phone', 'payPhone', 'method', 'amount', 'status', 'createdAt', 'page'])\n        && request.resource.data.keys().hasAll(['session', 'seat', 'name', 'phone', 'payPhone', 'method', 'status', 'createdAt'])\n        && request.resource.data.session is string && request.resource.data.session.size() <= 40\n        && request.resource.data.seat is int\n        && bid == request.resource.data.session + '_' + string(request.resource.data.seat)\n        && get(/databases/$(database)/documents/seats/$(request.resource.data.session)).data.seq == request.resource.data.seat - 1\n        && getAfter(/databases/$(database)/documents/seats/$(request.resource.data.session)).data.seq == request.resource.data.seat\n        && existsAfter(/databases/$(database)/documents/proofs/$(bid))\n        && request.resource.data.method in ['instapay', 'etisalat']\n        && request.resource.data.status == 'new'\n        && request.resource.data.createdAt == request.time\n        && (!('amount' in request.resource.data) || request.resource.data.amount is number)\n        && str('name', 100) && str('phone', 30) && str('payPhone', 80) && str('code', 20) && str('page', 60);\n      allow read, update, delete: if isAdmin();\n    }\n    // Transfer screenshots: only with a new booking, only the admin can see them\n    match /proofs/{bid} {\n      allow create: if request.resource.data.keys().hasOnly(['data', 'createdAt'])\n        && request.resource.data.data is string\n        && request.resource.data.data.size() < 1000000\n        && request.resource.data.createdAt == request.time\n        && existsAfter(/databases/$(database)/documents/bookings/$(bid));\n      allow read, delete: if isAdmin();\n    }\n    // Admin-only settings (WhatsApp group links)\n    match /private/{doc} {\n      allow read, write: if isAdmin();\n    }\n    // Course reviews: anyone can add one (shown right away), only the admin can delete\n    match /reviews/{id} {\n      allow read: if true;\n      allow create: if request.resource.data.keys().hasOnly(['name', 'course', 'stars', 'text', 'createdAt'])\n        && request.resource.data.keys().hasAll(['name', 'stars', 'text', 'createdAt'])\n        && request.resource.data.stars is int && request.resource.data.stars >= 1 && request.resource.data.stars <= 5\n        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 60\n        && request.resource.data.text is string && request.resource.data.text.size() >= 3 && request.resource.data.text.size() <= 600\n        && str('course', 120)\n        && request.resource.data.createdAt == request.time;\n      allow update, delete: if isAdmin();\n    }\n  }\n}";
+  const RULES = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n    function isAdmin() {\n      return request.auth != null\n        && request.auth.token.email == '" + (ADMIN || "ADMIN_EMAIL") + "';\n    }\n    function str(f, n) {\n      return !(f in request.resource.data)\n        || (request.resource.data[f] is string && request.resource.data[f].size() <= n);\n    }\n\n    // Site content: public read, admin write\n    match /site/{doc} {\n      allow read: if true;\n      allow write: if isAdmin();\n    }\n    // Images\n    match /media/{id} {\n      allow read: if true;\n      allow write: if isAdmin();\n    }\n    match /mediaThumbs/{id} {\n      allow read, write: if isAdmin();\n    }\n    // Leads: visitors can only create, admin reads/updates/deletes\n    match /leads/{id} {\n      allow create: if request.resource.data.keys().hasOnly(['type','status','page','createdAt','name','phone','business','area','need','notes','role','exp','link','about'])\n        && request.resource.data.type in ['contact', 'job']\n        && request.resource.data.status == 'new'\n        && request.resource.data.createdAt == request.time\n        && str('name', 200) && str('phone', 200) && str('business', 200) && str('area', 200)\n        && str('need', 200) && str('role', 200) && str('exp', 200) && str('link', 200)\n        && str('page', 60) && str('notes', 1500) && str('about', 1500);\n      allow read, update, delete: if isAdmin();\n    }\n    // Paid workshop: seat counters (public read; visitors can only take the next free seat)\n    match /seats/{sid} {\n      allow read: if true;\n      // The first booking in a session creates its counter (seat 1); the admin panel then syncs max/start\n      allow create: if isAdmin() || (\n        request.resource.data.keys().hasOnly(['max', 'count', 'seq', 'closed', 'startsAt'])\n        && request.resource.data.seq == 1 && request.resource.data.count == 1\n        && request.resource.data.closed == false\n        && request.resource.data.max is int && request.resource.data.max >= 1 && request.resource.data.max <= 50\n        && request.resource.data.startsAt is timestamp && request.time < request.resource.data.startsAt\n        && existsAfter(/databases/$(database)/documents/bookings/$(sid + '_1'))\n      );\n      allow delete: if isAdmin();\n      allow update: if isAdmin() || (\n        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seq', 'count'])\n        && request.resource.data.seq == resource.data.seq + 1\n        && request.resource.data.count == resource.data.count + 1\n        && request.resource.data.count <= resource.data.max\n        && resource.data.get('closed', false) == false\n        && (!('startsAt' in resource.data) || request.time < resource.data.startsAt)\n        && existsAfter(/databases/$(database)/documents/bookings/$(sid + '_' + string(request.resource.data.seq)))\n      );\n    }\n    // Workshop bookings: created in one batch with the seat + the transfer screenshot\n    match /bookings/{bid} {\n      allow create: if request.resource.data.keys().hasOnly(['session', 'seat', 'code', 'name', 'phone', 'payPhone', 'method', 'amount', 'status', 'createdAt', 'page'])\n        && request.resource.data.keys().hasAll(['session', 'seat', 'name', 'phone', 'payPhone', 'method', 'status', 'createdAt'])\n        && request.resource.data.session is string && request.resource.data.session.size() <= 40\n        && request.resource.data.seat is int\n        && bid == request.resource.data.session + '_' + string(request.resource.data.seat)\n        && ((!exists(/databases/$(database)/documents/seats/$(request.resource.data.session)) && request.resource.data.seat == 1)\n          || get(/databases/$(database)/documents/seats/$(request.resource.data.session)).data.seq == request.resource.data.seat - 1)\n        && getAfter(/databases/$(database)/documents/seats/$(request.resource.data.session)).data.seq == request.resource.data.seat\n        && existsAfter(/databases/$(database)/documents/proofs/$(bid))\n        && request.resource.data.method in ['instapay', 'etisalat']\n        && request.resource.data.status == 'new'\n        && request.resource.data.createdAt == request.time\n        && (!('amount' in request.resource.data) || request.resource.data.amount is number)\n        && str('name', 100) && str('phone', 30) && str('payPhone', 80) && str('code', 20) && str('page', 60);\n      allow read, update, delete: if isAdmin();\n    }\n    // Transfer screenshots: only with a new booking, only the admin can see them\n    match /proofs/{bid} {\n      allow create: if request.resource.data.keys().hasOnly(['data', 'createdAt'])\n        && request.resource.data.data is string\n        && request.resource.data.data.size() < 1000000\n        && request.resource.data.createdAt == request.time\n        && existsAfter(/databases/$(database)/documents/bookings/$(bid));\n      allow read, delete: if isAdmin();\n    }\n    // Admin-only settings (WhatsApp group links)\n    match /private/{doc} {\n      allow read, write: if isAdmin();\n    }\n    // Course reviews: anyone can add one (shown right away), only the admin can delete\n    match /reviews/{id} {\n      allow read: if true;\n      allow create: if request.resource.data.keys().hasOnly(['name', 'course', 'stars', 'text', 'createdAt'])\n        && request.resource.data.keys().hasAll(['name', 'stars', 'text', 'createdAt'])\n        && request.resource.data.stars is int && request.resource.data.stars >= 1 && request.resource.data.stars <= 5\n        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 60\n        && request.resource.data.text is string && request.resource.data.text.size() >= 3 && request.resource.data.text.size() <= 600\n        && str('course', 120)\n        && request.resource.data.createdAt == request.time;\n      allow update, delete: if isAdmin();\n    }\n  }\n}";
   const CONFIG_SNIP = "window.FIREBASE_CONFIG = {\n  apiKey: \"...\",\n  authDomain: \"...\",\n  projectId: \"...\",\n  storageBucket: \"...\",\n  messagingSenderId: \"...\",\n  appId: \"...\"\n};";
   function copyBtn(text){
     return h("button", {type:"button", class:"ad-btn ghost sm", html:ic("copy") + "<span>انسخ</span>", onclick:async e => {
@@ -6758,6 +6763,7 @@ function runAdmin(){
   /* ---------- صفحة قسم ---------- */
   function editorPage(sec){
     if(!(sec.id in S.data)) S.data[sec.id] = clone(S.content[sec.id] != null ? S.content[sec.id] : DEFAULTS[sec.id]);
+    if(sec.id === "workshop") wsPayFill(S.data.workshop);
     const holder = {v:S.data[sec.id]};
     const onCh = () => setDirty(true);
     const usingDefault = S.content[sec.id] == null;
@@ -6881,7 +6887,9 @@ function runAdmin(){
   const BST = {new:["جديد · راجع التحويل", "hot"], paid:["الدفع اتأكد", "ok"], added:["اتضاف للجروب", "ok2"], cancelled:["ملغي", ""]};
   const BST_N = {new:"جديدة", paid:"اتأكد الدفع", added:"في الجروب", cancelled:"ملغية"};
   const METH = {instapay:"إنستا باي", etisalat:"اتصالات كاش"};
-  const wsData = () => (S.content.workshop != null ? S.content.workshop : DEFAULTS.workshop) || {};
+  // رقم الدفع الافتراضي (اللي في الكود) بيتحط لو الخانة فاضية في الإعدادات
+  function wsPayFill(d){ if(d && typeof d === "object") ["instapay", "instapayLink", "etisalat"].forEach(k => { if(!String(d[k] || "").trim() && DEFAULTS.workshop[k]) d[k] = DEFAULTS.workshop[k]; }); return d; }
+  const wsData = () => wsPayFill(clone((S.content.workshop != null ? S.content.workshop : DEFAULTS.workshop) || {}));
   const sesDay = s => { const d = wsDay(s); return d.day ? d.day + " " + d.d + " " + d.mon : ""; };
   const sesTime = s => wsTime(s.from) + " – " + wsTime(s.to);
   const fullDate = t => t ? new Date(t).toLocaleString("ar-EG", {dateStyle:"medium", timeStyle:"short"}) : "";
