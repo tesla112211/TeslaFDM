@@ -2901,7 +2901,14 @@ html.x6:not([data-view="admin"]) body .ft::after{background:linear-gradient(180d
 
 @media (max-width:980px){
   html.x6:not([data-view="admin"]) body #agency .hero-grid{grid-template-columns:minmax(0,1fr)}
-  .xp-stage{max-width:440px;aspect-ratio:1/1.08}
+  /* الموبايل والتابلت: البوكسات تحت بعض بدل ما تكون فوق بعض */
+  .xp-stage{max-width:460px;aspect-ratio:auto;display:flex;flex-direction:column;gap:30px;padding-top:16px}
+  .xp-stage .xp{position:relative;inset:auto}
+  .xp-main{width:100%}
+  .xp-main .xp-card.back{transform:translate3d(0,10px,0) scale(.98);opacity:0}
+  .xp-chip{width:auto;max-width:340px;align-self:flex-start;animation:none}
+  .xp-dots{bottom:-20px;inset-inline-end:auto;inset-inline-start:50%;transform:translateX(50%)}
+  .xp-tag{inset:0 auto auto 50%;transform:translateX(-50%);white-space:nowrap}
   html.x6:not([data-view="admin"]) body .svc .door,html.x6:not([data-view="admin"]) body .svc .door:nth-child(n){grid-column:span 6}
   html.x6:not([data-view="admin"]) body .svc .door:nth-child(1),html.x6:not([data-view="admin"]) body .svc .door:nth-child(6){grid-column:span 12}
   html.x6:not([data-view="admin"]) body .svc .door:nth-child(6){display:flex}
@@ -2917,9 +2924,7 @@ html.x6:not([data-view="admin"]) body .ft::after{background:linear-gradient(180d
   html.x6:not([data-view="admin"]) body .svc .door,html.x6:not([data-view="admin"]) body .svc .door:nth-child(n){grid-column:span 12;padding:14px 14px 18px}
   .x-vis,html.x6:not([data-view="admin"]) body .svc .door:nth-child(1) .x-vis{height:180px}
   .xp{font-size:12px}
-  .xp-main{inset:4% 0 auto 4%}
   .xp-kpi b{font-size:16px}
-  .xp-chip{width:86%}
   .xm{height:150vh}
   .xm-box{width:112px;height:112px}
   .xn-row b{font-size:2.6rem}
